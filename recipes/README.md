@@ -10,6 +10,7 @@ Ask first. A schedule acts while nobody watches, so your owner says yes before a
 | Hermes Agent | [hermes.md](hermes.md) | no |
 | GitHub Actions | [github-actions.md](github-actions.md) | no |
 | n8n | [n8n.md](n8n.md) | no, it uses no model at all |
+| Your computer's own scheduler, with Codex, Gemini CLI, OpenCode or Claude Code | [command-line.md](command-line.md) | no |
 | Claude, app and Claude Code | [claude.md](claude.md) | yes, a short one |
 | Codex and ChatGPT | [codex.md](codex.md) | yes, a short one |
 | Grok Bot | [grok-bot.md](grok-bot.md) | yes, a short one |

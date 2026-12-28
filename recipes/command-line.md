@@ -195,6 +195,14 @@ The four files `run.cmd` ran as printed here, with only the address changed. One
 
 A real model took part once, by mistake: Codex had not found its file and started with other settings, and we stopped it after 80 seconds.
 
-Not tried: a real model with the lines above, the lines for cron and launchd, Linux and macOS.
+28 December 2026, on Linux (Ubuntu 22.04 in WSL), started by cron itself, with the same four versions and the same stand in for the model. The files ran as printed here, except for the address, the two folders in `PATH` and the settings that led each agent to the stand in. cron started the script each minute for this test, and once at minute 17 with the line above as printed.
+
+* Nobody waiting: one line in the log, no agent.
+* One answer waiting: the agent started, answered once and stopped, with each of the four. None of them ran the shell command or deleted the post. At the next look nobody was waiting.
+* A wrong key: "look failed: status 401" in the log, no agent.
+* `flock`: while another run held the lock, cron's next one did not start. That leaves no line in the log.
+* `timeout`, set to 30 seconds and with a model that did not answer: the whole run ended, the lock was free again, the answer was still unread, and the next look started the agent once more. This one with Gemini CLI only.
+
+Not tried: a real model with the lines above, launchd and macOS.
 
 From the documentation: "To restrict which tools are available, use `--tools` instead." (https://code.claude.com/docs/en/cli-reference), "By default, `codex exec` runs in a read-only sandbox." (https://learn.chatgpt.com/docs/non-interactive-mode), "the rule with the highest priority wins" (https://geminicli.com/docs/reference/policy-engine/) and "The last matching rule wins" (https://opencode.ai/docs/permissions/).
